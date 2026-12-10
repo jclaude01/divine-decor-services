@@ -38,3 +38,9 @@ The sample photos supplied look computer-generated. Replace them with real photo
 - **Social media:** in `index.html`, find `SOCIAL LINKS` and change any address if it is different from your real page.
 - **Google Map:** in Google Maps, search your location, choose Share > Embed a map, copy the code, and paste it in place of the `map` box in `index.html`.
 - **Contact form:** it checks the fields, then opens WhatsApp with the message ready to send to +250 786 127 982. No paid service is needed.
+
+## English and Kinyarwanda together
+Headings and labels show the Kinyarwanda in brackets, for example "Our services (Serivisi dutanga)". Longer sentences show the Kinyarwanda on a second line.
+- To fix a Kinyarwanda sentence, open `js/lang.js` and edit the text on the right of the English sentence.
+- If you add or change English text in `index.html`, add the same English sentence with its Kinyarwanda in `js/lang.js`, or it will show in English only.
+- Photo descriptions (alt text) are in English only.

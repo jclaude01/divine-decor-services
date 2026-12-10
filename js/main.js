@@ -51,15 +51,15 @@ box.addEventListener("keydown", e => {
 // Contact form: check the fields, then open WhatsApp with the message ready to send
 const form = document.getElementById("contact-form");
 const rules = {
-  name:    { id: "f-name",    err: "e-name",    ok: v => v.trim().length >= 2, msg: "Enter your name." },
-  phone:   { id: "f-phone",   err: "e-phone",   ok: v => /^\+?[\d\s-]{9,16}$/.test(v.trim()) && v.replace(/\D/g, "").length >= 9, msg: "Enter a phone number with at least 9 digits." },
-  service: { id: "f-service", err: "e-service", ok: v => v !== "", msg: "Choose the service you need." },
-  msg:     { id: "f-msg",     err: "e-msg",     ok: v => v.trim().length >= 5, msg: "Write a short message (at least 5 characters)." }
+  name:    { id: "f-name",    err: "e-name",    ok: v => v.trim().length >= 2, key: "name" },
+  phone:   { id: "f-phone",   err: "e-phone",   ok: v => /^\+?[\d\s-]{9,16}$/.test(v.trim()) && v.replace(/\D/g, "").length >= 9, key: "phone" },
+  service: { id: "f-service", err: "e-service", ok: v => v !== "", key: "service" },
+  msg:     { id: "f-msg",     err: "e-msg",     ok: v => v.trim().length >= 5, key: "msg" }
 };
 function check(r) {
   const el = document.getElementById(r.id), bad = !r.ok(el.value);
   el.setAttribute("aria-invalid", bad);
-  document.getElementById(r.err).textContent = bad ? r.msg : "";
+  document.getElementById(r.err).textContent = bad ? ERR[LANG()][r.key] : "";
   return !bad;
 }
 Object.values(rules).forEach(r => document.getElementById(r.id).addEventListener("blur", () => check(r)));
@@ -67,7 +67,9 @@ form.addEventListener("submit", e => {
   e.preventDefault();
   const results = Object.values(rules).map(check);
   if (results.includes(false)) { form.querySelector('[aria-invalid="true"]').focus(); return; }
-  const text = `Hello ${BUSINESS},\nName: ${document.getElementById('f-name').value.trim()}\nPhone: ${document.getElementById('f-phone').value.trim()}\nService: ${document.getElementById('f-service').value}\nMessage: ${document.getElementById('f-msg').value.trim()}`;
+  const lab = LANG() === "rw" ? { hi: "Muraho", n: "Amazina", p: "Telefone", s: "Serivisi", m: "Ubutumwa" } : { hi: "Hello", n: "Name", p: "Phone", s: "Service", m: "Message" };
+  const val = id => document.getElementById(id).value.trim();
+  const text = `${lab.hi} ${BUSINESS},\n${lab.n}: ${val("f-name")}\n${lab.p}: ${val("f-phone")}\n${lab.s}: ${val("f-service")}\n${lab.m}: ${val("f-msg")}`;
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   form.reset();
 });

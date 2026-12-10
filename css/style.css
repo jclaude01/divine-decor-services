@@ -24,7 +24,7 @@ h3{font-size:1.5rem}
 .site-header{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 1.25rem;background:rgba(43,30,22,.94);border-bottom:1px solid rgba(201,162,75,.45)}
 .brand{display:flex;align-items:center;gap:.7rem;color:#fff;text-decoration:none;font:600 1.45rem var(--display);letter-spacing:.02em}
 .brand img{border-radius:50%}
-#nav{display:flex;align-items:center;gap:1.4rem}
+#nav{display:flex;align-items:center;gap:1.4rem;margin-left:auto}
 #nav a{color:#f2e8d3;text-decoration:none;font-weight:500;font-size:.98rem;padding:.3rem 0;border-bottom:2px solid transparent}
 #nav a:hover{border-color:var(--gold)}
 #nav .nav-cta{background:var(--gold);color:var(--espresso);padding:.5rem 1.1rem;border-radius:2rem;border:0}
@@ -130,12 +130,12 @@ dialog img{max-width:min(92vw,1200px);max-height:86vh;width:auto;object-fit:cont
 .lb-prev{left:.8rem}.lb-next{right:.8rem}
 
 /* Tablet and mobile */
-@media (max-width:900px){
+@media (max-width:1000px){
   .two-col{grid-template-columns:1fr;gap:2rem}
   .cards{grid-template-columns:repeat(2,1fr)}
   .grid{columns:2}
   .why-list{grid-template-columns:repeat(2,1fr)}
-  .nav-toggle{display:block}
+  .nav-toggle{display:block;margin-left:auto}
   #nav{display:none;position:absolute;top:var(--head);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--espresso);padding:.5rem 1.25rem 1.2rem;border-bottom:1px solid var(--gold)}
   #nav.open{display:flex}
   #nav a{padding:.8rem 0;border-bottom:1px solid rgba(201,162,75,.25)}
@@ -147,3 +147,12 @@ dialog img{max-width:min(92vw,1200px);max-height:86vh;width:auto;object-fit:cont
   .grid{columns:1}
   .brand span{font-size:1.2rem}
 }
+
+/* Kinyarwanda shown under the English text */
+.rw-line{display:block;font-style:italic;font-size:.9em;line-height:1.35;margin-top:.15rem}
+#nav a{text-align:center}
+#nav .rw-line{font-size:.72rem;font-style:normal;color:#e6cd8a;margin:0}
+#nav .nav-cta .rw-line{color:var(--espresso)}
+.btn{text-align:center}
+.btn .rw-line{font-size:.8rem;font-style:normal;font-weight:500}
+.hero .rw-line{color:#ecd18a}
